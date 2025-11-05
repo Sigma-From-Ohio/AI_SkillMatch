@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SkillMatch - Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>AI SkillMatch</h1>
+        </div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="result-section">
+        <h2>Your Recommended Skill Path:</h2>
+        <h3>{{ skill_path }}</h3>
+
+        <p>Here’s what you can start learning:</p>
+        <ul>
+            {% for item in suggestion %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/roadmap" class="btn">View Detailed Roadmap</a>
+    </main>
+
+    <footer>
+        <p>© 2025 AI SkillMatch | Empowering Youth, Powering India’s Future.</p>
+    </footer>
+</body>
+</html>

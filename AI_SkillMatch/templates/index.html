@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SkillMatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AI SkillMatch Logo">
+            <h1>AI SkillMatch</h1>
+        </div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/quiz">Quiz</a>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Bridging India’s Skill Gap, One Student at a Time</h2>
+            <p>Empowering youth with personalized, industry-ready skill training through AI-powered learning paths.</p>
+            <a href="/quiz" class="btn">Get Started</a>
+        </section>
+
+        <section class="features">
+            <h3>Why Choose AI SkillMatch?</h3>
+            <div class="feature-box">
+                <h4>🎯 Personalized AI Roadmap</h4>
+                <p>Custom learning paths based on your strengths and goals.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🌍 Multilingual Access</h4>
+                <p>Learn in your preferred language, accessible anywhere.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🏆 Gamified Progress</h4>
+                <p>Earn badges, XP, and certificates as you grow.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AI SkillMatch | Empowering Youth, Powering India’s Future.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,492 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background-color: #003366;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    width: 50px;
+    margin-right: 10px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: #0055aa;
+    text-decoration: none;
+}
+
+header nav a.active {
+    background-color: #4facfe;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4a90e2;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    background-color: #0055aa;
+}
+
+.quiz-section, .result-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f8f9fb;
+}
+
+.quiz-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.question {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.question h3 {
+    color: #003366;
+}
+
+.result-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.result-section li {
+    background-color: white;
+    margin: 10px auto;
+    padding: 10px 20px;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+}
+
+.hero .btn {
+    background-color: white;
+    color: #003366;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+.hero .btn:hover {
+    background-color: #e3e3e3;
+}
+
+.features {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.feature-box {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+
+.roadmap-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.roadmap-section h2 {
+    text-align: center;
+    color: #003366;
+    margin-bottom: 5px;
+    font-size: 2.5em;
+}
+
+.roadmap-section .subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.roadmap-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.roadmap-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: calc(33.33% - 20px);
+    min-width: 280px;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    padding: 20px;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: #003366;
+}
+
+.roadmap-card.development .card-header {
+    background-color: #1e88e5;
+}
+
+.roadmap-card.ai .card-header {
+    background-color: #43a047;
+}
+
+.roadmap-card.soft-skills .card-header {
+    background-color: #fbc02d;
+    color: #333;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content .card-description {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+
+.card-content ol {
+    padding-left: 20px;
+    margin: 0 0 20px 0;
+    list-style-position: inside;
+}
+
+.card-content li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    font-size: 0.95em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.card-content li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.card-link {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background-color: #003366;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.card-link:hover {
+    background-color: #0055aa;
+}
+
+
+.dashboard-section {
+    padding: 40px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.welcome-header {
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.welcome-header h2 {
+    color: #003366;
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 25px;
+}
+
+.recommended-step-card {
+    grid-column: span 2;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+    border: 1px solid #f0f0f0;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h3 {
+    color: #003366;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+
+.skill-path-card {
+    display: flex;
+    align-items: center;
+    border-left: 5px solid #4a90e2;
+}
+
+.skill-path-card .card-icon {
+    font-size: 3em;
+    margin-right: 20px;
+}
+
+.skill-path-card small {
+    display: block;
+    color: #777;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.skill-path-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.progress-bar-lg {
+    width: 100%;
+    height: 18px;
+    background-color: #e0e0e0;
+    border-radius: 9px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--progress-color, #4a90e2); 
+    transition: width 1s ease-in-out, background-color 0.5s ease;
+    border-radius: 9px;
+}
+
+.progress-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #0055aa;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.status-message {
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.status-high {
+    background-color: #d4edda;
+    color: #155724;
+}
+.status-mid {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.status-low {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.recommendation-content p {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.recommendation-content small {
+    display: block;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.quick-stats-card {
+    background-color: #f7f9fc;
+    border: 1px solid #dcdcdc;
+}
+
+.quick-stats-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-stats-card li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    font-size: 0.95em;
+}
+
+.quick-stats-card li:last-child {
+    border-bottom: none;
+}
+
+
+.btn-sm {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    color: #003366;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+}
+
+.btn-sm:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-action {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+    box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn-action:hover {
+    background-color: #fb8c00;
+    box-shadow: 0 6px 10px rgba(255, 152, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+    .roadmap-card {
+        width: calc(50% - 15px);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    header nav {
+        margin-top: 10px;
+    }
+    .roadmap-card {
+        width: 100%;
+    }
+    .roadmap-section {
+        padding: 40px 15px;
+    }
+}
+
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .recommended-step-card {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .recommended-step-card {
+        grid-column: span 1;
+    }
+    .skill-path-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .skill-path-card .card-icon {
+        margin: 0 0 10px 0;
+    }
+}

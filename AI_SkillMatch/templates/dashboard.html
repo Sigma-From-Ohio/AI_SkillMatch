@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Learning Dashboard</title>
+    <link rel="stylesheet" href="static/css/style.css"> 
+</head>
+<body>
+
+<main class="dashboard-section">
+    <div class="welcome-header">
+        <h2>Welcome to Your Dashboard 👋</h2>
+        <p>Track your learning journey and see your progress at a glance. Let's keep the momentum going!</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card skill-path-card">
+            <div class="card-icon">🧠</div> 
+            <div class="card-content">
+                <small>CURRENT SKILL PATH</small>
+                <h3>{{ skill_path }}</h3>
+                <a href="/roadmap" class="btn-sm">View Roadmap</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card progress-overview-card">
+            <h3>Overall Progress</h3>
+            <div class="progress-display">
+                <div class="progress-bar-lg">
+                    <div class="progress-fill" data-progress="{{ progress }}"></div>
+                </div>
+                <p class="progress-text">{{ progress }}% Complete</p>
+            </div>
+            {% if progress|int >= 75 %}
+                <p class="status-message status-high">Great job! You're nearing completion.</p>
+            {% elif progress|int >= 30 %}
+                <p class="status-message status-mid">Steady progress, keep pushing forward!</p>
+            {% else %}
+                <p class="status-message status-low">Just getting started! Dive into the first steps.</p>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card recommended-step-card">
+            <h3>🎯 Next Recommended Step</h3>
+            <div class="recommendation-content">
+                {% if skill_path == 'Web Development' %}
+                    <p><strong>Learn JavaScript and start a mini project.</strong></p>
+                    <small>Focus on DOM manipulation and basic event handling.</small>
+                    <a href="/lesson/javascript-dom" class="btn-action">Start Lesson</a>
+                {% elif skill_path == 'Artificial Intelligence' %}
+                    <p><strong>Practice data visualization with Matplotlib.</strong></p>
+                    <small>Generate your first scatter plot and histogram.</small>
+                    <a href="/project/matplotlib-viz" class="btn-action">Start Project</a>
+                {% elif skill_path == 'Soft Skills & Leadership' %}
+                    <p><strong>Join a group presentation to build confidence.</strong></p>
+                    <small>Ask your group to give you specific feedback on delivery.</small>
+                    <a href="/practice/presentation" class="btn-action">Find Practice Group</a>
+                {% else %}
+                    <p><strong>Take the quiz to get your personalized plan!</strong></p>
+                    <a href="/quiz" class="btn-action">Go to Quiz</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="dashboard-card quick-stats-card">
+            <h3>Quick Stats</h3>
+            <ul>
+                <li><strong>Quizzes Taken:</strong> 5</li>
+                <li><strong>Modules Completed:</strong> 2 / 8</li>
+                <li><strong>Last Activity:</strong> 2 hours ago</li>
+            </ul>
+        </div>
+        
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.progress-fill').forEach(el => {
+            const progress = parseInt(el.dataset.progress);
+            
+            
+            el.style.width = progress + '%';
+            
+            let color;
+            
+            if (progress < 30) {
+                color = '#f8d7da';
+            } else if (progress < 70) {
+                color = '#ffc107';
+            } else {
+                color = '#4caf50'; 
+            }
+            
+        
+            el.style.setProperty('--progress-color', color);
+        });
+    });
+</script>
+
+</body>
+</html>
